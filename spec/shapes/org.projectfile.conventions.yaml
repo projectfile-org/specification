@@ -20,6 +20,7 @@ org:
       workflow: github-flow  # OPTIONAL  github-flow | git-flow | gitlab-flow | trunk-based | centralized
       development-branch: develop  # OPTIONAL  git-flow integration branch pull requests target; default develop
       atomic-commits: true  # OPTIONAL  ask for one self-contained change per commit; default false
+      signed-commits: true  # OPTIONAL  ask contributors to sign every commit; default false
       versioning: semantic  # OPTIONAL  semantic | calver | rolling | none
       style-guide-url: "https://example.com/style"  # OPTIONAL  project-wide default
 
