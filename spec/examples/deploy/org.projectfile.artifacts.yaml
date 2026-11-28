@@ -1,0 +1,53 @@
+---
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-License-Identifier: MIT
+
+# Positive fixture — the org.projectfile.artifacts value every unit of org.projectfile.deploy.yaml runs; MUST pass.
+
+website:
+  kind: service
+  ports:
+    - {port: 8080, name: http, protocol: tcp, speaks: http}
+
+valkey:
+  kind: service
+  ports:
+    - {port: 6379, name: resp, protocol: tcp, speaks: resp}
+  settings:
+    password: {env: O9S_VLKY_PASSWORD, secret: true}
+
+postgresql:
+  kind: service
+  ports:
+    - {port: 5432, name: sql, protocol: tcp, speaks: postgresql}
+  settings:
+    username: {env: O9S_PG_USERNAME, secret: true}
+    password: {env: O9S_PG_PASSWORD, secret: true}
+    database: {env: O9S_PG_DATABASE, secret: true}
+
+forgejo:
+  kind: service
+  ports:
+    - {port: 3000, name: http, protocol: tcp, speaks: http}
+    - {port: 2222, name: ssh, protocol: tcp, speaks: ssh}
+    - {port: 9100, name: metrics, protocol: tcp, speaks: http, path: /metrics}
+  settings:
+    db-host: {env: FORGEJO_DB_HOST}
+    db-user: {env: FORGEJO_DB_USER}
+    db-password: {env: FORGEJO_DB_PASSWORD, secret: true}
+
+# Run-to-completion units listen on nothing: `kind: service` makes them runnable, the image addresses them
+forgejo-migrate:
+  kind: service
+  ref: kiota.ch/r8e/forgejo-migrate:latest
+
+forgejo-prune:
+  kind: service
+  ref: kiota.ch/r8e/forgejo-prune:latest
+
+boringtun:
+  kind: service
+  ports:
+    - {port: 51820, name: wireguard, protocol: udp, speaks: wireguard}

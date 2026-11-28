@@ -13,8 +13,13 @@ schema, never against `spec/schema/v1.json`, which treats extension subtrees as 
 | Fixture                                    | Schema                                        | Expectation |
 | ------------------------------------------ | --------------------------------------------- | ----------- |
 | `org.projectfile.deploy.yaml`              | `../../schema/org.projectfile.deploy.v1.json` | MUST pass   |
+| `org.projectfile.artifacts.yaml`           | `../../schema/org.projectfile.artifacts.v1.json` | MUST pass |
 | `negative/bad-scheduled-without-every.yaml` | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
 | `negative/bad-every-without-schedule.yaml` | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
 | `negative/bad-public-name-for-units.yaml`  | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
 | `negative/bad-worth-and-backup.yaml`       | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
 | `negative/bad-platform-word.yaml`          | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
+
+`org.projectfile.artifacts.yaml` declares every artifact the deploy fixture runs, so the pair also resolves every
+cross-reference a schema cannot see: each `runs`, each `offers.<o>.port`, each `needs.<n>.fills` setting and each
+`unit:<name>`.
