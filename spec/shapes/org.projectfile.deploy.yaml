@@ -1,0 +1,35 @@
+---
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-License-Identifier: MIT
+
+# Shape: org.projectfile.deploy extension namespace
+# Illustrative fragment — not a complete projectfile document.
+# See registry.yaml for ownership and status; contract: schema/org.projectfile.deploy.v1.json.
+
+org:
+  projectfile:
+    deploy:
+      forge:  # a unit, one running part of the project
+        runs: forgejo  # REQUIRED  an org.projectfile.artifacts name
+        shape: singleton  # REQUIRED  singleton | scalable | per-machine | scheduled | once
+        size: large  # OPTIONAL  nano | micro | tiny | small | medium | large | xlarge | 2xlarge
+        keeps:  # OPTIONAL  what outlives a restart
+          repositories:
+            at: /app/data  # REQUIRED  path inside the unit
+            worth: irreplaceable  # irreplaceable | rebuildable | disposable, or an explicit backup norm
+        offers:  # OPTIONAL  what it serves, to whom
+          web: {port: http, to: everyone, at: "${domain}"}  # to: everyone | operators | units | peers
+          metrics: {port: metrics, to: operators}
+        needs:  # OPTIONAL  what it needs from the world
+          records:
+            is: relational-database  # a capability, or unit:<name>
+            fills: {url: db-url}  # part -> org.projectfile.artifacts setting
+          mail: internet
+        trust: exposed  # OPTIONAL  exposed | internal, or {is, requires: [network-admin, …]}
+      prune:
+        runs: forgejo-prune
+        shape: scheduled
+        every: P1D  # REQUIRED with scheduled, ISO 8601 duration
+        at: "03:30"  # OPTIONAL  time of day

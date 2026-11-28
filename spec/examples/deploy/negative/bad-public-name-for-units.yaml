@@ -1,0 +1,13 @@
+---
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-License-Identifier: MIT
+
+# Negative fixture — MUST FAIL: a public name on an offer only units may reach would publish it.
+
+cache:
+  runs: valkey
+  shape: singleton
+  offers:
+    resp: {port: resp, to: units, at: "cache.${domain}"}

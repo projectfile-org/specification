@@ -42,11 +42,15 @@ namespaces:
     owner: "projectfile.org (community-maintained)"
     docs: "https://projectfile.org/extensions/org/projectfile/health"
     summary: >-
-      Shared shape for declaring application health-check surfaces (liveness,
-      readiness, startup probes). Vendor-specific extensions (org.k8s.health,
-      io.docker.health) SHOULD overlay this namespace rather than duplicate it.
-      See spec/v1.md Section 6.6.
-    status: proposed
+      How to tell a running service works: a `readiness` check (it can take
+      work now) and a `liveness` check (it is alive at all), each a command in
+      exec form that passes on exit 0. The project-level pair applies to every
+      `kind: service` artifact, so a shared include declares an image family’s
+      checks once; `artifacts.<name>` overrides one artifact. Read by the
+      org.projectfile.deploy lowerings. Vendor-specific extensions SHOULD overlay
+      this namespace rather than duplicate it (spec/v1.md Section 6.6). Contract:
+      schema/org.projectfile.health.v1.json.
+    status: draft
     shape: shapes/org.projectfile.health.yaml
 
   "org.projectfile.architecture":
@@ -483,6 +487,25 @@ namespaces:
       - url: "https://codeberg.org/projectfile/bridge"
         title: "bridge (pf-bridge)"
         role: consumer
+
+  # --- running software (what a project needs to run well) ---
+
+  "org.projectfile.deploy":
+    owner: "projectfile.org (community-maintained)"
+    docs: "https://projectfile.org/extensions/org/projectfile/deploy"
+    summary: >-
+      What a project needs in order to run well, as intent and never as
+      mechanism. Each key is a unit pointing at a service artifact by name, and
+      states its shape (singleton, scalable, per-machine, scheduled, once), its
+      size class, what it keeps and what losing it costs (a backup norm), what
+      it offers and to whom, what it needs (a capability, filling the artifact’s
+      settings), and how far it is trusted. No field names a platform: a compose
+      file, a Helm chart, a cloud template and a written runbook are all
+      lowerings, and a lowering that cannot honour an intent fails loudly
+      rather than drop it. Health comes from org.projectfile.health. Contract:
+      schema/org.projectfile.deploy.v1.json.
+    status: draft
+    shape: shapes/org.projectfile.deploy.yaml
 
   # --- continuous integration ---
 

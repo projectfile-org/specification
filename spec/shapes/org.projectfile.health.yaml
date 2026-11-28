@@ -6,17 +6,16 @@
 
 # Shape: org.projectfile.health extension namespace
 # Illustrative fragment — not a complete projectfile document.
-# See registry.yaml for ownership and status.
+# See registry.yaml for ownership and status; contract: schema/org.projectfile.health.v1.json.
 
 org:
   projectfile:
     health:
-      endpoints:
-        - path: /health  # REQUIRED  URL path
-          port: 8080  # OPTIONAL  TCP port (1-65535)
-          protocol: http  # OPTIONAL  http | https | tcp | grpc (default: http)
-          kind: liveness  # OPTIONAL  liveness | readiness | startup
-        - path: /ready
-          port: 8080
-          protocol: http
-          kind: readiness
+      readiness:  # OPTIONAL  can take work now; failing only withholds work
+        command: [readycheck.d]  # REQUIRED  exec form, passes on exit 0
+      liveness:  # OPTIONAL  alive at all; failing means restart it
+        command: [livecheck.d]
+      artifacts:  # OPTIONAL  per-artifact override, keyed by org.projectfile.artifacts name
+        worker:
+          readiness:
+            command: [worker-ready]

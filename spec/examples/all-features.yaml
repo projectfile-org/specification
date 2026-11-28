@@ -144,15 +144,8 @@ org:
       github: ["acme"]
       open-collective: snuggly-sunbeam
     health:
-      endpoints:
-        - path: /health
-          port: 8080
-          protocol: http
-          kind: liveness
-        - path: /ready
-          port: 8080
-          protocol: http
-          kind: readiness
+      readiness: {command: [readycheck.d]}
+      liveness: {command: [livecheck.d]}
 
 com:
   example:

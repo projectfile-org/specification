@@ -1,0 +1,12 @@
+---
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-License-Identifier: MIT
+
+# Negative fixture — MUST FAIL: a cadence on a unit that is not scheduled says two contradicting things.
+
+cache:
+  runs: valkey
+  shape: singleton
+  every: P1D
