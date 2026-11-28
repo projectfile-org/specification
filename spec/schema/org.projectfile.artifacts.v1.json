@@ -152,6 +152,33 @@
           "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*(\\.[a-z0-9][a-z0-9_-]*)*$" },
           "description": "Dotted names of the secrets a service artifact refuses to start without (`o9s.postgresql.password`). A generator spells each as the environment variable that carries it with the §3.8 `env` filter, so the names are declared once."
         },
+        "settings": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "description": "The configuration inputs a service artifact reads, by name. The key is the name a deployment refers to (`org.projectfile.deploy` `needs.<name>.fills`); the value says how the input reaches the program. Declared here, once, so every deployment reader feeds the same input the same way.",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["env"],
+            "properties": {
+              "env": {
+                "type": "string",
+                "pattern": "^[A-Z_][A-Z0-9_]*$",
+                "description": "The environment variable the program reads this input from."
+              },
+              "secret": {
+                "type": "boolean",
+                "default": false,
+                "description": "The value is confidential: a reader delivers it the way it delivers secrets, never as plain configuration, and never prints it."
+              },
+              "summary": {
+                "$ref": "#/$defs/localizedString",
+                "description": "One line saying what the input is, for a generated runbook or values reference."
+              }
+            }
+          }
+        },
         "ports": {
           "type": "array",
           "minItems": 1,
@@ -180,6 +207,11 @@
                     "type": "string",
                     "enum": ["tcp", "udp", "sctp"],
                     "description": "Transport protocol. Absent means unspecified rather than tcp — a consumer that needs a default picks its own."
+                  },
+                  "speaks": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]*$",
+                    "description": "The application protocol this port speaks (`http`, `grpc`, `resp`, `postgresql`, `bittorrent`). Open vocabulary. It is what lets a deployment reader give an HTTP port a public name and a route while a raw port stays a port. Absent means unknown, and a reader that needs it MUST say so rather than guess."
                   },
                   "path": {
                     "type": "string",

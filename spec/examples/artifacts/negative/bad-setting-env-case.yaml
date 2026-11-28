@@ -1,0 +1,13 @@
+---
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-License-Identifier: MIT
+
+# Negative fixture — MUST FAIL: a setting’s env is an environment variable name, uppercase only.
+
+database:
+  kind: service
+  ports: [3306]
+  settings:
+    root-password: {env: mysql_root_password, secret: true}

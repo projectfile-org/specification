@@ -78,6 +78,11 @@ database:
     - port: 9104
       name: metrics
       protocol: tcp
+      speaks: http
+  # Configuration inputs by name; a deployment's need fills them
+  settings:
+    root-password: {env: MYSQL_ROOT_PASSWORD, secret: true, summary: the administrator password}
+    replica-of: {env: MYSQL_REPLICA_OF}
 
 # A deployed site — what a page auditor (lighthouse / linkinator) fetches. One
 # site, three addresses, because where the auditor runs decides which one it can
