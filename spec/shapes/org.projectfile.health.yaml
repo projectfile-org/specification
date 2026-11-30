@@ -17,6 +17,7 @@ org:
         command: [livecheck.d]
       answers:  # OPTIONAL  run from outside, once per port, after a deploy; PF_TEST_HOST/PORT/PORT_NAME/PROTOCOL set
         command: [answercheck.d]
+      stop-timeout: PT20S  # OPTIONAL  ISO 8601 time duration a clean stop may take; a reader kills only after it
       artifacts:  # OPTIONAL  per-artifact override, keyed by org.projectfile.artifacts name
         worker:
           readiness:

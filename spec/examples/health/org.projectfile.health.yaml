@@ -11,8 +11,11 @@ readiness: {command: [readycheck.d]}
 liveness: {command: [livecheck.d]}
 # Run from outside the service against each of its ports
 answers: {command: [answercheck.d]}
+# A clean stop may take this long before the service is killed
+stop-timeout: PT20S
 artifacts:
   # This artifact keeps the project liveness check and replaces readiness
   worker:
     readiness: {command: [worker-ready, --queue, default]}
     answers: {command: [worker-answers]}
+    stop-timeout: PT2M

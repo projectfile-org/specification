@@ -16,3 +16,4 @@ schema, never against `spec/schema/v1.json`, which treats extension subtrees as 
 | `negative/bad-shell-string.yaml`       | `../../schema/org.projectfile.health.v1.json` | MUST fail   |
 | `negative/bad-empty-override.yaml`     | `../../schema/org.projectfile.health.v1.json` | MUST fail   |
 | `negative/bad-answers-shell-string.yaml` | `../../schema/org.projectfile.health.v1.json` | MUST fail   |
+| `negative/bad-stop-timeout-days.yaml`    | `../../schema/org.projectfile.health.v1.json` | MUST fail   |
