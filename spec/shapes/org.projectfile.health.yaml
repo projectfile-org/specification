@@ -15,7 +15,7 @@ org:
         command: [readycheck.d]  # REQUIRED  exec form, passes on exit 0
       liveness:  # OPTIONAL  alive at all; failing means restart it
         command: [livecheck.d]
-      answers:  # OPTIONAL  run from outside, once per port, after a deploy; PF_TEST_HOST/PF_TEST_PORT/PF_TEST_PORT_NAME set
+      answers:  # OPTIONAL  run from outside, once per port, after a deploy; PF_TEST_HOST/PORT/PORT_NAME/PROTOCOL set
         command: [answercheck.d]
       artifacts:  # OPTIONAL  per-artifact override, keyed by org.projectfile.artifacts name
         worker:

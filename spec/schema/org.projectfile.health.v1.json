@@ -47,7 +47,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["command"],
-      "description": "A check run from outside the service, in the service’s own image, once per port the artifact declares. A reader sets `PF_TEST_HOST` (the address the service is reached at), `PF_TEST_PORT` and `PF_TEST_PORT_NAME` (the port and its name in org.projectfile.artifacts) and passes when the command exits 0 for every port.",
+      "description": "A check run from outside the service, in the service’s own image, once per port the artifact declares. A reader sets `PF_TEST_HOST` (the address the service is reached at), `PF_TEST_PORT`, `PF_TEST_PORT_NAME` and `PF_TEST_PROTOCOL` (the port, its name in org.projectfile.artifacts, and `TCP`, `UDP` or `SCTP`) and passes when the command exits 0 for every port.",
       "properties": {
         "command": {
           "type": "array",
