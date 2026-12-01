@@ -6,8 +6,9 @@
 
 # Negative fixture — MUST FAIL: replicas and volumes are mechanism; the namespace states intent only.
 
-cache:
-  runs: valkey
-  shape: scalable
-  replicas: 3
-  volumes: [/app/cache]
+default:
+  cache:
+    runs: valkey
+    shape: scalable
+    replicas: 3
+    volumes: [/app/cache]

@@ -498,8 +498,9 @@ namespaces:
     docs: "https://projectfile.org/extensions/org/projectfile/deploy"
     summary: >-
       What a project needs in order to run well, as intent and never as
-      mechanism. Each key is a unit pointing at a service artifact by name, and
-      states its shape (singleton, scalable, per-machine, scheduled, once), its
+      mechanism. Each key is a configuration: `default` maps units by name, every
+      other key (`example`, `dev`, `ci`) is an RFC 7386 merge patch over it.
+      A unit points at a service artifact by name and states its shape (singleton, scalable, per-machine, scheduled, once), its
       size class, what it keeps and what losing it costs (a backup norm), what
       it offers and to whom, what it needs (a capability, filling the artifact’s
       settings), and how far it is trusted. No field names a platform: a compose

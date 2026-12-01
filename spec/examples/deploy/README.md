@@ -19,6 +19,7 @@ schema, never against `spec/schema/v1.json`, which treats extension subtrees as 
 | `negative/bad-public-name-for-units.yaml`  | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
 | `negative/bad-worth-and-backup.yaml`       | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
 | `negative/bad-platform-word.yaml`          | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
+| `negative/bad-missing-default.yaml`        | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
 
 `org.projectfile.artifacts.yaml` declares every artifact the deploy fixture runs, so the pair also resolves every
 cross-reference a schema cannot see: each `runs`, each `offers.<o>.port`, each `needs.<n>.fills` setting and each

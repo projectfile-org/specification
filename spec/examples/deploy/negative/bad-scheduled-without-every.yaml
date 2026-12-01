@@ -6,6 +6,7 @@
 
 # Negative fixture — MUST FAIL: a scheduled unit with no cadence would never run.
 
-prune:
-  runs: forgejo-prune
-  shape: scheduled
+default:
+  prune:
+    runs: forgejo-prune
+    shape: scheduled

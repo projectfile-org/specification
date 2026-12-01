@@ -6,7 +6,8 @@
 
 # Negative fixture — MUST FAIL: a cadence on a unit that is not scheduled says two contradicting things.
 
-cache:
-  runs: valkey
-  shape: singleton
-  every: P1D
+default:
+  cache:
+    runs: valkey
+    shape: singleton
+    every: P1D

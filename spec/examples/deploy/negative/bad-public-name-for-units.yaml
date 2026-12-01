@@ -6,8 +6,9 @@
 
 # Negative fixture — MUST FAIL: a public name on an offer only units may reach would publish it.
 
-cache:
-  runs: valkey
-  shape: singleton
-  offers:
-    resp: {port: resp, to: units, at: "cache.${domain}"}
+default:
+  cache:
+    runs: valkey
+    shape: singleton
+    offers:
+      resp: {port: resp, to: units, at: "cache.${domain}"}

@@ -6,11 +6,12 @@
 
 # Negative fixture — MUST FAIL: a class and an explicit norm on one keep leave the reader to guess which wins.
 
-database:
-  runs: postgresql
-  shape: singleton
-  keeps:
-    data:
-      at: /app/data/db
-      worth: irreplaceable
-      backup: {lose-at-most: P1D, keep: P30D}
+default:
+  database:
+    runs: postgresql
+    shape: singleton
+    keeps:
+      data:
+        at: /app/data/db
+        worth: irreplaceable
+        backup: {lose-at-most: P1D, keep: P30D}
