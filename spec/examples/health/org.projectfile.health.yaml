@@ -6,7 +6,8 @@
 
 # Positive fixture — the bare VALUE of an org.projectfile.health subtree; MUST pass.
 
-# Every service artifact of the project, unless overridden below
+# Every service artifact of the project, unless overridden below; `combined` for a one-signal runtime
+combined: {command: [healthcheck.d]}
 readiness: {command: [readycheck.d]}
 liveness: {command: [livecheck.d]}
 # Run from outside the service against each of its ports

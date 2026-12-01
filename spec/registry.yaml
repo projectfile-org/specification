@@ -42,7 +42,8 @@ namespaces:
     owner: "projectfile.org (community-maintained)"
     docs: "https://projectfile.org/extensions/org/projectfile/health"
     summary: >-
-      How to tell a running service works: a `readiness` check (it can take
+      How to tell a running service works: a `combined` check for a runtime
+      with one health signal, a `readiness` check (it can take
       work now) and a `liveness` check (it is alive at all), each a command in
       exec form that passes on exit 0, plus `answers`, a client run from outside
       against each port after a deploy, and `stop-timeout`, how long a clean

@@ -11,6 +11,8 @@
 org:
   projectfile:
     health:
+      combined:  # OPTIONAL  the one check of a single-signal runtime (compose), covering both below
+        command: [healthcheck.d]
       readiness:  # OPTIONAL  can take work now; failing only withholds work
         command: [readycheck.d]  # REQUIRED  exec form, passes on exit 0
       liveness:  # OPTIONAL  alive at all; failing means restart it
