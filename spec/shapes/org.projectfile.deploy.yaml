@@ -13,7 +13,7 @@ org:
     deploy:
       default:  # REQUIRED  the base configuration, its units by name
         forge:  # a unit, one running part of the project
-          runs: forgejo  # REQUIRED  an org.projectfile.artifacts name
+          runs: forgejo  # REQUIRED  an org.projectfile.artifacts name, or another project’s <namespace>/<name>
           shape: singleton  # REQUIRED  singleton | scalable | per-machine | scheduled | once
           size: large  # OPTIONAL  nano | micro | tiny | small | medium | large | xlarge | 2xlarge
           keeps:  # OPTIONAL  what outlives a restart

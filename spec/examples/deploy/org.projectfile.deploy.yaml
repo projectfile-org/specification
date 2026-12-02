@@ -81,6 +81,15 @@ default:
       wireguard: {port: wireguard, to: everyone}
     trust: {is: exposed, requires: [network-admin, tun-device]}
 
+  # A unit another project ships: its image, ports and health come from that project’s projectfile
+  relay:
+    runs: org.example.mail/smtp-relay
+    shape: singleton
+    size: micro
+    needs:
+      upstream: internet
+    trust: internal
+
 # `default` unchanged, under its own name
 example:
 
