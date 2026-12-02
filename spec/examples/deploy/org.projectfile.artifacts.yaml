@@ -14,14 +14,14 @@ website:
 valkey:
   kind: service
   ports:
-    - {port: 6379, name: resp, protocol: tcp, speaks: resp}
+    - {port: 6379, name: resp, protocol: tcp, speaks: resp, provides: [key-value-cache]}
   settings:
     password: {env: O9S_VLKY_PASSWORD, secret: true}
 
 postgresql:
   kind: service
   ports:
-    - {port: 5432, name: sql, protocol: tcp, speaks: postgresql}
+    - {port: 5432, name: sql, protocol: tcp, speaks: postgresql, provides: [relational-database]}
   settings:
     username: {env: O9S_PG_USERNAME, secret: true}
     password: {env: O9S_PG_PASSWORD, secret: true}

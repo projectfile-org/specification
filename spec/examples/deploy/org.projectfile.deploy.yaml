@@ -53,6 +53,8 @@ default:
         is: unit:database
         fills: {host: db-host, username: db-user, password: db-password}
       speed: unit:cache
+      # bound by the reader: any port providing key-value-cache that speaks resp
+      queue: {is: key-value-cache, speaks: resp}
       mail: internet
 
   # A migration that runs before the application starts

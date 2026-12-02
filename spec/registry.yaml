@@ -459,7 +459,8 @@ namespaces:
       thing and how to call it. Each entry carries a `kind` plus the address fields
       that kind is addressed by (`ref` for an image, `command`/`path` for a binary,
       `registry`/`name` for a package, `module` for a library, `ports` for a
-      service, `url` for a site and for a protocol endpoint such as `ssh`, whose
+      service, each port saying what it `speaks` and which capabilities it
+      `provides`, the pair a need is matched against, `url` for a site and for a protocol endpoint such as `ssh`, whose
       scheme carries the port). `kind` is an open vocabulary and stays ADVISORY
       for lowering — a resolver MUST NOT branch on it — while being load-bearing
       for documentation and for the kind selector. An address reachable at more
@@ -503,8 +504,8 @@ namespaces:
       A unit points at a service artifact by name, or at another project by
       its coordinates, and states its shape (singleton, scalable, per-machine, scheduled, once), its
       size class, what it keeps and what losing it costs (a backup norm), what
-      it offers and to whom, what it needs (a capability, filling the artifact’s
-      settings), and how far it is trusted. No field names a platform: a compose
+      it offers and to whom, what it needs (a capability and the protocol it
+      dials, filling the artifact’s settings), and how far it is trusted. No field names a platform: a compose
       file, a Helm chart, a cloud template and a written runbook are all
       lowerings, and a lowering that cannot honour an intent fails loudly
       rather than drop it. Health comes from org.projectfile.health. Contract:

@@ -20,6 +20,7 @@ dedicated standalone schema:
 | `negative/bad-environment-case.yaml`   | `../../schema/org.projectfile.artifacts.v1.json` | MUST fail   |
 | `negative/bad-exclude-empty-cell.yaml` | `../../schema/org.projectfile.artifacts.v1.json` | MUST fail   |
 | `negative/bad-setting-env-case.yaml`   | `../../schema/org.projectfile.artifacts.v1.json` | MUST fail   |
+| `negative/bad-provides-unit.yaml`      | `../../schema/org.projectfile.artifacts.v1.json` | MUST fail   |
 
 ## Why a separate harness
 

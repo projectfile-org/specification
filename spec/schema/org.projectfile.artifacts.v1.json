@@ -213,6 +213,13 @@
                     "pattern": "^[a-z0-9][a-z0-9-]*$",
                     "description": "The application protocol this port speaks (`http`, `grpc`, `resp`, `postgresql`, `bittorrent`). Open vocabulary. It is what lets a deployment reader give an HTTP port a public name and a route while a raw port stays a port. Absent means unknown, and a reader that needs it MUST say so rather than guess."
                   },
+                  "provides": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+                    "description": "The roles this port fills for whoever dials it (`relational-database`, `key-value-cache`, `object-store`, `message-queue`), in the capability words of `org.projectfile.deploy` needs. With `speaks`, it is what a deployment reader, a script or an agent matches a need against to choose a provider: a need `{is: relational-database, speaks: mysql}` is met by any port providing `relational-database` that speaks `mysql`."
+                  },
                   "path": {
                     "type": "string",
                     "pattern": "^/",

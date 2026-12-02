@@ -118,7 +118,10 @@ org:
         kind: service
         summary: MySQL-compatible database
         ports:
-          - 3306
+          - port: 3306
+            speaks: mysql
+            # OPTIONAL  roles it fills, in org.projectfile.deploy capability words; matched with `speaks` against a need
+            provides: [relational-database]
           - port: 9104
             name: metrics
             # an HTTP port names the path a reader probes it at

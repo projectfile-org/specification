@@ -26,6 +26,7 @@ org:
           needs:  # OPTIONAL  what it needs from the world
             records:
               is: relational-database  # a capability, or unit:<name>
+              speaks: postgresql  # OPTIONAL  the protocol it dials; matched with a port’s `provides`
               fills: {url: db-url}  # part -> org.projectfile.artifacts setting
             mail: internet
           trust: exposed  # OPTIONAL  exposed | internal, or {is, requires: [network-admin, …]}

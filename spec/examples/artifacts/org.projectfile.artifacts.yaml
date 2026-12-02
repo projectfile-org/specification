@@ -74,7 +74,10 @@ database:
   kind: service
   summary: MySQL-compatible database
   ports:
-    - 3306
+    - port: 3306
+      speaks: mysql
+      # The roles it fills, so a need {is: relational-database, speaks: mysql} can choose it
+      provides: [relational-database]
     - port: 9104
       name: metrics
       protocol: tcp
