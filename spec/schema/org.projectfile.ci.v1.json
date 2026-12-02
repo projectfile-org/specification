@@ -470,7 +470,7 @@
             "additionalProperties": false,
             "required": ["from", "to"],
             "properties": {
-              "from": { "type": "string", "minLength": 1, "description": "The mount source: a bare NAME (a managed volume/cache) or a real host PATH (`~/…`, `./…`, `/…`; m6e-only, ignored by forge lowerings)." },
+              "from": { "type": "string", "minLength": 1, "description": "The mount source: a bare NAME (a managed volume/cache), a `$`-led host dir expanded at run time (`$${GOCACHE:-…}`; m6e binds the expansion, a forge keys a managed cache named after its leading variable, lower-kebab: `gocache`), or a real host PATH (`~/…`, `./…`, `/…`; m6e-only, ignored by forge lowerings)." },
               "to": { "type": "string", "pattern": "^/.+", "description": "The absolute CONTAINER mountpoint the source is bound at." }
             }
           }
