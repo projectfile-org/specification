@@ -1,0 +1,14 @@
+---
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-License-Identifier: MIT
+
+# Negative fixture — MUST FAIL: a need’s `at` is an absolute path inside the unit.
+
+default:
+  reseed:
+    runs: reseed
+    shape: singleton
+    needs:
+      netdb: {is: i2p-netdb, at: netDb}

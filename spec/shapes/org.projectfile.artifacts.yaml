@@ -133,6 +133,9 @@ org:
         # OPTIONAL  configuration inputs by name; org.projectfile.deploy needs fill them
         settings:
           replica-of: {env: MYSQL_REPLICA_OF}
+        # OPTIONAL  directories it writes for others; a need’s `at` mounts one read-only, `{client}` + `clients` for one per consumer
+        shares:
+          binlog: {at: /var/lib/mysql/binlog, provides: [replication-log]}
 
       # what lighthouse / linkinator audit — one entry per deployment, because
       # the address a page auditor dials depends on where the run is happening

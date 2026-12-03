@@ -34,6 +34,9 @@ org:
               is: key-value-cache
               speaks: resp
               dedicated: true  # OPTIONAL  a started provider serves this need alone, never shared
+            peers:
+              is: peer-database
+              at: /app/peers  # OPTIONAL  requires this directory of type `is`, mounted read-only from a provider’s artifact `shares`
             mail: internet
           trust: exposed  # OPTIONAL  exposed | internal, or {is, requires: [network-admin, …]}
         prune:

@@ -80,6 +80,8 @@ default:
       repositories: {at: /app/data, from: forge.repositories, read-only: true}
     needs:
       records: unit:database
+      # Requires /app/peers of the type peer-database, mounted read-only from whichever provider shares one
+      peers: {is: peer-database, at: /app/peers}
 
   # A nightly job
   prune:

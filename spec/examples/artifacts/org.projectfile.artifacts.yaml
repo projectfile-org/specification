@@ -87,6 +87,26 @@ database:
     root-password: {env: MYSQL_ROOT_PASSWORD, secret: true, summary: the administrator password}
     replica-of: {env: MYSQL_REPLICA_OF}
 
+# A service that writes each client its own certificates, by client name.
+engine:
+  kind: service
+  ports:
+    - port: 2376
+      speaks: docker
+      provides: [container-engine]
+  shares:
+    certs: {at: "/app/certs/client/{client}", provides: [container-engine], clients: tls-clients}
+  settings:
+    tls-clients: {env: ENGINE_TLS_CLIENTS}
+
+# A service that writes one directory every reader shares.
+router:
+  kind: service
+  ports:
+    - {port: 7657, speaks: http}
+  shares:
+    netdb: {at: /app/.i2p/netDb, provides: [i2p-netdb]}
+
 # A deployed site — what a page auditor (lighthouse / linkinator) fetches. One
 # site, three addresses, because where the auditor runs decides which one it can
 # reach: `{kind=website,environment=ci}` picks exactly the middle entry. Two
