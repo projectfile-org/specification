@@ -37,6 +37,8 @@ forgejo:
     db-host: {env: FORGEJO_DB_HOST}
     db-user: {env: FORGEJO_DB_USER}
     db-password: {env: FORGEJO_DB_PASSWORD, secret: true}
+    search-url: {env: FORGEJO_INDEXER_CONN_STR, secret: true}
+    search-type: {env: FORGEJO_INDEXER_TYPE}
 
 # Run-to-completion units listen on nothing: `kind: service` makes them runnable, the image addresses them
 forgejo-migrate:

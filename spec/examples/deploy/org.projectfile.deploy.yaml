@@ -52,6 +52,12 @@ default:
       records:
         is: unit:database
         fills: {host: db-host, username: db-user, password: db-password}
+      # any of three protocols, postgresql preferred; the bound one reaches db-type
+      search:
+        is: relational-database
+        speaks: [postgresql, mysql]
+        optional: true
+        fills: {url: search-url, protocol: {setting: search-type, as: {postgresql: postgres}}}
       speed: unit:cache
       # bound by the reader: any port providing key-value-cache that speaks resp
       queue: {is: key-value-cache, speaks: resp}

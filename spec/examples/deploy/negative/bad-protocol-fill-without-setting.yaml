@@ -1,0 +1,16 @@
+---
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-License-Identifier: MIT
+
+# Negative fixture — MUST FAIL: a protocol fill object names the setting it writes.
+
+default:
+  app:
+    runs: app
+    needs:
+      records:
+        is: relational-database
+        speaks: [postgresql, mysql]
+        fills: {protocol: {as: {postgresql: postgres}}}
