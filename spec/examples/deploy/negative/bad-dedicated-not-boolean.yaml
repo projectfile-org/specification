@@ -1,0 +1,14 @@
+---
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-License-Identifier: MIT
+
+# Negative fixture — MUST FAIL: `dedicated` is a boolean, never a provider or instance name.
+
+default:
+  web:
+    runs: web
+    shape: singleton
+    needs:
+      queue: {is: key-value-cache, speaks: resp, dedicated: "yes"}

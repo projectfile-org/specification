@@ -19,7 +19,7 @@ schema, never against `spec/schema/v1.json`, which treats extension subtrees as 
 | `negative/bad-public-name-for-units.yaml`  | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
 | `negative/bad-worth-and-backup.yaml`       | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
 | `negative/bad-platform-word.yaml`          | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
-| `negative/bad-missing-default.yaml`        | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
+| `negative/bad-dedicated-not-boolean.yaml`  | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
 | `negative/bad-coordinates-without-namespace.yaml` | `../../schema/org.projectfile.deploy.v1.json` | MUST fail |
 | `negative/bad-speaks-empty-list.yaml`      | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
 | `negative/bad-protocol-fill-without-setting.yaml` | `../../schema/org.projectfile.deploy.v1.json` | MUST fail |
