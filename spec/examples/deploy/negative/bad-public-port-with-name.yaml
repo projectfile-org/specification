@@ -1,0 +1,14 @@
+---
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-License-Identifier: MIT
+
+# Negative fixture — MUST FAIL: a named route takes the gateway’s port, so a port number beside it has no listener.
+
+default:
+  site:
+    runs: website
+    shape: scalable
+    offers:
+      web: {port: http, to: everyone, at: "${domain}", on: 8443}

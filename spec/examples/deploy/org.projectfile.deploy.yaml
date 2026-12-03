@@ -46,7 +46,7 @@ default:
         backup: {lose-at-most: P1D, keep: P90D, elsewhere: true, prove-restore: P1M}
     offers:
       web: {port: http, to: everyone, at: "git.${domain}"}
-      git: {port: ssh, to: everyone}
+      git: {port: ssh, to: everyone, on: 22}
       metrics: {port: metrics, to: operators}
     needs:
       records:

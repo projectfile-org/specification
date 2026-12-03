@@ -23,6 +23,7 @@ org:
           offers:  # OPTIONAL  what it serves, to whom
             web: {port: http, to: everyone, at: "${domain}"}  # to: everyone | operators | units | peers
             metrics: {port: metrics, to: operators}
+            ssh: {port: ssh, to: everyone, on: 22}  # on: the port the world dials, everyone or peers only, never with at
           needs:  # OPTIONAL  what it needs from the world
             records:
               is: relational-database  # a capability, or unit:<name>

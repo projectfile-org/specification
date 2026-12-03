@@ -17,6 +17,8 @@ schema, never against `spec/schema/v1.json`, which treats extension subtrees as 
 | `negative/bad-scheduled-without-every.yaml` | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
 | `negative/bad-every-without-schedule.yaml` | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
 | `negative/bad-public-name-for-units.yaml`  | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
+| `negative/bad-public-port-for-units.yaml`  | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
+| `negative/bad-public-port-with-name.yaml`  | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
 | `negative/bad-worth-and-backup.yaml`       | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
 | `negative/bad-platform-word.yaml`          | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
 | `negative/bad-missing-default.yaml`        | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
