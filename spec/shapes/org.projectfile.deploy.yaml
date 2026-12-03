@@ -27,8 +27,13 @@ org:
           needs:  # OPTIONAL  what it needs from the world
             records:
               is: relational-database  # a capability, or unit:<name>
-              speaks: postgresql  # OPTIONAL  the protocol it dials; matched with a port’s `provides`
-              fills: {url: db-url}  # part -> org.projectfile.artifacts setting
+              speaks: [postgresql, mysql]  # OPTIONAL  the protocol(s) it dials, preferred first; matched with a port’s `provides`
+              optional: true  # OPTIONAL  runs on its own store when nothing is bound
+              fills: {url: db-url, protocol: {setting: db-type, as: {postgresql: postgres}}}  # part -> org.projectfile.artifacts setting
+            queue:
+              is: key-value-cache
+              speaks: resp
+              dedicated: true  # OPTIONAL  a started provider serves this need alone, never shared
             mail: internet
           trust: exposed  # OPTIONAL  exposed | internal, or {is, requires: [network-admin, …]}
         prune:
