@@ -59,8 +59,8 @@ default:
         optional: true
         fills: {url: search-url, protocol: {setting: search-type, as: {postgresql: postgres}}}
       speed: unit:cache
-      # bound by the reader: any port providing key-value-cache that speaks resp
-      queue: {is: key-value-cache, speaks: resp}
+      # bound by the reader: any port providing key-value-cache that speaks resp, in an instance of its own
+      queue: {is: key-value-cache, speaks: resp, dedicated: true}
       mail: internet
 
   # A migration that runs before the application starts

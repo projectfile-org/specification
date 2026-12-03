@@ -29,6 +29,10 @@ org:
               speaks: [postgresql, mysql]  # OPTIONAL  the protocol(s) it dials, preferred first; matched with a port’s `provides`
               optional: true  # OPTIONAL  runs on its own store when nothing is bound
               fills: {url: db-url, protocol: {setting: db-type, as: {postgresql: postgres}}}  # part -> org.projectfile.artifacts setting
+            queue:
+              is: key-value-cache
+              speaks: resp
+              dedicated: true  # OPTIONAL  a started provider serves this need alone, never shared
             mail: internet
           trust: exposed  # OPTIONAL  exposed | internal, or {is, requires: [network-admin, …]}
         prune:
