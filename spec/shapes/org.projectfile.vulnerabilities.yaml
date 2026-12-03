@@ -22,6 +22,7 @@ org:
       #   .trivyignore       (trivy — one ID per line; reason dropped)
       #   .grype.yaml        (grype — ignore[].vulnerability; reason as comment)
       #   osv-scanner.toml   (osv — [[IgnoredVulns]] id/reason)
+      # A trivy misconfiguration ID (KSV-, AVD-, DS-) fans out to .trivyignore only.
       # A bare string is accepted as shorthand for an entry with just an id.
       # name is OPTIONAL: the advisory’s title, cached here from osv.dev.
       suppress:

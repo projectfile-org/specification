@@ -188,7 +188,8 @@ namespaces:
       a known-unfixable vuln once and every scanner drops it, so trivy, grype
       and osv can never disagree on whether it gates publish. `generate` opts a
       project out of scanners it does not run (default: all). An entry’s
-      optional `name` holds the advisory title, cached from osv.dev.
+      optional `name` holds the advisory title, cached from osv.dev. A trivy
+      misconfiguration ID (KSV-, AVD-, DS-) reaches .trivyignore only.
     status: proposed
     shape: shapes/org.projectfile.vulnerabilities.yaml
 
