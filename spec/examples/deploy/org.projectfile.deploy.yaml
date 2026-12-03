@@ -71,6 +71,16 @@ default:
       records: unit:database
     trust: internal
 
+  # The same artifact in another role: a queue worker sharing the forge’s repositories read-only
+  worker:
+    runs: forgejo
+    shape: scalable
+    command: [forgejo, worker, --queue, mail]
+    keeps:
+      repositories: {at: /app/data, from: forge.repositories, read-only: true}
+    needs:
+      records: unit:database
+
   # A nightly job
   prune:
     runs: forgejo-prune
