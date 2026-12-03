@@ -25,6 +25,7 @@ schema, never against `spec/schema/v1.json`, which treats extension subtrees as 
 | `negative/bad-coordinates-without-namespace.yaml` | `../../schema/org.projectfile.deploy.v1.json` | MUST fail |
 | `negative/bad-speaks-empty-list.yaml`      | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
 | `negative/bad-protocol-fill-without-setting.yaml` | `../../schema/org.projectfile.deploy.v1.json` | MUST fail |
+| `negative/bad-env-not-string.yaml`        | `../../schema/org.projectfile.deploy.v1.json` | MUST fail   |
 
 `org.projectfile.artifacts.yaml` declares every artifact the deploy fixture runs, so the pair also resolves every
 cross-reference a schema cannot see: each `runs`, each `offers.<o>.port`, each `needs.<n>.fills` setting and each

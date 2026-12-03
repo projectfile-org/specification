@@ -43,5 +43,5 @@ org:
           at: "03:30"  # OPTIONAL  time of day
       example:  # any other key: an RFC 7386 merge patch over default, rendered under its own name
       dev:
-        forge: {size: medium}  # override anything
+        forge: {size: medium, env: {FORGEJO_DEV_MODE: "true"}}  # override anything; env: plain variables every reader renders
         prune: null  # null deletes

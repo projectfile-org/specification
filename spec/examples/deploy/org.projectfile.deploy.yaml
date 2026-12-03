@@ -101,8 +101,10 @@ default:
 # `default` unchanged, under its own name
 example:
 
-# A developer’s machine: everything smaller, the database data thrown away, no nightly job
+# A developer’s machine: drafts shown, everything smaller, the database data thrown away, no nightly job
 dev:
+  site:
+    env: {SITE_SHOW_DRAFTS: "true"}
   database:
     size: small
     keeps:
